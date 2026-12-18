@@ -242,6 +242,7 @@ The last column times five separate chat requests, including prefill and HTTP ov
 * `PI_KAMI_BACKEND`: `auto` (default), `yasakani`, `splash`, `ds4` or `basalt` (external server only).
 * `PI_KAMI_BASE_URL`: base URL or preset (`max` `:11508`, `max-alt` `:11531`, `dgx` `:18088`, `msi` `:8767`, or custom `http(s)://...`) for `kami_decide` (`/v1/systemone`) and `kami_extract` (`/v1/clairic`).
 * `PI_KAMI_API_KEY`: optional Bearer token for `PI_KAMI_BASE_URL` endpoints (unset for local `ds4`/Splash/YASAKANI)
+* Remote server (this fork): in external mode (`PI_KAMI_YASAKANI_EXTERNAL=1` and the like, not Basalt) an explicit `PI_KAMI_BASE_URL` such as `https://host` is also used for chat, health and model checks, and `PI_KAMI_API_KEY` is sent as the Bearer token. Upstream only connects to loopback.
 * `PI_KAMI_PROTOCOL`: `openai` (default), `openai-responses` or `anthropic`
 * `PI_KAMI_YASAKANI_PORT` / `PI_KAMI_DS4_PORT` / `PI_KAMI_SPLASH_PORT`: loopback port (default `11508`). Set just one.
 * `PI_KAMI_YASAKANI_BIN` / `PI_KAMI_SPLASH_BIN` / `PI_KAMI_DS4_BIN`: launcher paths.

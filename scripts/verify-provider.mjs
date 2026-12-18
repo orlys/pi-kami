@@ -366,6 +366,8 @@ const native = runProbe({ PI_KAMI_BACKEND: "yasakani", PI_KAMI_YASAKANI_EXTERNAL
 assert.deepEqual(native.providerIds, ["yasakani"]);
 assert.equal(native.model.id, "qwen4-35b-a3b-yskn");
 assert.equal(native.baseUrl, "http://127.0.0.1:8767/v1");
+// External mode follows an explicit PI_KAMI_BASE_URL off loopback.
+assert.equal(runProbe({ PI_KAMI_BACKEND: "yasakani", PI_KAMI_YASAKANI_EXTERNAL: "1", PI_KAMI_BASE_URL: "https://kami.example/" }).baseUrl, "https://kami.example/v1");
 assert.equal(mod.resolveKamiBaseUrl({ PI_KAMI_YASAKANI_PORT: "8767" }), "http://127.0.0.1:8767");
 
 // The upstream Astra 2.0 config has its own alias, port and context, independent of host RAM.

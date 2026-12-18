@@ -195,10 +195,6 @@ export const PINNED_ASSETS = {
 
 const SPLASH_HOST = "127.0.0.1";
 const SPLASH_PORT = localProviderPort();
-const BASE_URL = `http://${SPLASH_HOST}:${SPLASH_PORT}`;
-const API_BASE_URL = `${BASE_URL}/v1`;
-const HEALTH_URL = `${BASE_URL}/health`;
-const READY_URL = `${BASE_URL}/ready`;
 
 const DS4_MIN_RAM_GB = 32;
 const DS4_MIN_MACOS_MAJOR = 14;
@@ -210,6 +206,12 @@ const SPLASH_ALLOW_EXTERNAL = BACKEND === "basalt" || envFlagEnabled(
 	false,
 );
 const skipHardwareCheck = SPLASH_ALLOW_EXTERNAL || (BACKEND === "splash" ? SPLASH_UNPINNED : BACKEND === "ds4" && DS4_UNPINNED);
+// External mode with an explicit PI_KAMI_BASE_URL: chat goes to that server too (it may be off-loopback), with PI_KAMI_API_KEY as the Bearer token.
+// Not for Basalt: there PI_KAMI_BASE_URL names a separate System One server.
+const BASE_URL = BACKEND !== "basalt" && SPLASH_ALLOW_EXTERNAL && hasExplicitKamiBaseUrl() ? resolveKamiBaseUrl() : `http://${SPLASH_HOST}:${SPLASH_PORT}`;
+const API_BASE_URL = `${BASE_URL}/v1`;
+const HEALTH_URL = `${BASE_URL}/health`;
+const READY_URL = `${BASE_URL}/ready`;
 const REPRODUCIBLE = envFlagEnabled(process.env.PI_KAMI_REPRODUCIBLE, true);
 const REPRODUCIBLE_SEED = REPRODUCIBLE ? parseReproducibleSeed(process.env.PI_KAMI_REPRODUCIBLE_SEED) : 42;
 
@@ -1930,7 +1932,7 @@ function registerSplashProvider(pi: ExtensionAPI): void {
 		name: displayName,
 		baseUrl,
 		api,
-		apiKey: "local",
+		apiKey: process.env.PI_KAMI_API_KEY?.trim() || "local",
 		streamSimple: (async (model: any, context: any, options?: any) => {
 			if (pendingStartupError) {
 				const err = pendingStartupError;
